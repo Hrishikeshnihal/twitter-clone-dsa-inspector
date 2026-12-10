@@ -1,0 +1,75 @@
+openapi: 3.0.3
+info:
+  title: X-Clone C++ DSA Exhibition API
+  version: 1.0.0
+servers:
+  - url: http://127.0.0.1:8080
+paths:
+  /health:
+    get:
+      summary: Server readiness check
+      responses:
+        "200":
+          description: Server, SQLite DB, and C++ engine status
+  /api/v1/auth/register:
+    post:
+      summary: Register a new user with Argon2id password hashing
+      responses:
+        "201": { description: Created user and session token }
+        "409": { description: Duplicate handle or email }
+  /api/v1/auth/login:
+    post:
+      summary: Authenticate user and issue session token
+      responses:
+        "200": { description: Authenticated }
+        "401": { description: Invalid credentials }
+  /api/v1/auth/logout:
+    post:
+      summary: Revoke active session token
+      responses:
+        "200": { description: Logged out }
+  /api/v1/auth/me:
+    get:
+      summary: Get current authenticated user
+      responses:
+        "200": { description: Authenticated user profile }
+  /api/v1/tweets:
+    post:
+      summary: Create a tweet (DoublyLinkedList + HashTable + PriorityQueue + SQLite)
+      responses:
+        "201": { description: Created tweet }
+  /api/v1/tweets/{id}:
+    get:
+      summary: Get tweet by ID
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        "200": { description: Tweet record }
+    delete:
+      summary: Delete own tweet and push onto user undo stack
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        "200": { description: Deleted }
+        "403": { description: Forbidden }
+  /api/v1/tweets/undo-delete:
+    post:
+      summary: Restore last deleted tweet from user LinkedStack
+      responses:
+        "200": { description: Restored tweet }
+  /api/v1/feed/for-you:
+    get:
+      summary: Ranked For You feed via SortedPriorityQueue
+      responses:
+        "200": { description: Paginated ranked tweets }
+  /api/v1/feed/following:
+    get:
+      summary: Chronological Following feed via Merge Sort
+      responses:
+        "200": { description: Paginated chronological tweets }
+  /api/v1/dsa/overview:
+    get:
+      summary: Protected live DSA engine overview (requires X-Inspector-Key)
+      responses:
+        "200": { description: Engine metrics }
+        "403": { description: Forbidden }

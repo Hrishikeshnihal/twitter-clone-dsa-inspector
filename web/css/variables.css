@@ -1,0 +1,12 @@
+:root {
+  --x-blue: #1d9bf0;
+  --x-blue-hover: #1a8cd8;
+  --x-blue-soft: rgba(29, 155, 240, 0.12);
+  --like-pink: #f91880;
+  --like-pink-soft: rgba(249, 24, 128, 0.12);
+  --repost-green: #00ba7c;
+  --repost-green-soft: rgba(0, 186, 124, 0.12);
+  --danger-red: #f4212e;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

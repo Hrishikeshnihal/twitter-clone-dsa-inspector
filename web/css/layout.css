@@ -1,0 +1,69 @@
+.app-shell {
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.left-sidebar {
+  width: 275px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8px 12px 14px;
+}
+
+.center-column {
+  width: 600px;
+  min-width: 0;
+  flex-shrink: 0;
+  min-height: 100vh;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+
+.right-sidebar {
+  width: 350px;
+  flex-shrink: 0;
+  padding: 8px 20px 24px 28px;
+}
+
+.right-sticky {
+  position: sticky;
+  top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.messages-split {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  min-height: 100vh;
+  width: 950px;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+
+.messages-list-pane {
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+
+.messages-chat-pane {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+}
+
+.mobile-bottom-nav {
+  display: none;
+}
